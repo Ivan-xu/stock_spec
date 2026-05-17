@@ -1,0 +1,524 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="warning"/>
+    <property name="fileExtensions" value="java, properties, xml"/>
+
+    <module name="BeforeExecutionExclusionFileFilter">
+        <property name="fileNamePattern" value="module\-info\.java$"/>
+    </module>
+
+    <module name="SuppressionFilter">
+        <property name="optional" value="true"/>
+    </module>
+
+    <module name="SeverityMatchFilter">
+        <property name="severity" value="info"/>
+        <property name="acceptOnMatch" value="false"/>
+    </module>
+
+    <module name="SuppressionCommentFilter">
+        <property name="offCommentFormat" value="CHECKSTYLE:OFF (\\w+)"/>
+        <property name="onCommentFormat" value="CHECKSTYLE:ON (\\w+)"/>
+        <property name="checkFormat" value="$1"/>
+    </module>
+
+    <module name="CheckstyleTasks">
+        <property name="annotations" value=".*"/>
+    </module>
+
+    <module name="TreeWalker">
+        <property name="cacheFile" value="${cache_file}"/>
+        <property name="charset" value="UTF-8"/>
+
+        <module name="AbstractAccessControlNameCheck">
+            <property name="tabWidth" value="4"/>
+        </module>
+
+        <module name="AbstractIllegalCheck">
+            <property name="illegalClassNames"
+                      value="Byte, Short, Integer, Long, Float, Double, Boolean, Character, Void, BigInteger, BigDecimal"/>
+        </module>
+
+        <module name="OuterTypeFilenameCheck"/>
+
+        <module name="OuterTypeNumberCheck">
+            <property name="tokens" value="LITERAL_CLASS"/>
+        </module>
+
+        <module name="MethodLength">
+            <property name="tokens" value="METHOD_DEF"/>
+            <property name="max" value="150"/>
+            <property name="commentsChecked" value="false"/>
+        </module>
+
+        <module name="MethodCount">
+            <property name="maxPrivate" value="100"/>
+            <property name="maxPackage" value="100"/>
+            <property name="maxProtected" value="100"/>
+            <property name="maxPublic" value="100"/>
+        </module>
+
+        <module name="ParameterNumber">
+            <property name="max" value="7"/>
+            <property name="tokens" value="METHOD_DEF"/>
+        </module>
+
+        <module name="TypeName"/>
+        <module name="PackageName"/>
+        <module name="PackageDeclaration"/>
+
+        <module name="DedentEnterUtilities"/>
+        <module name="DescendantToken">
+            <property name="tokens" value="LITERAL_SWITCH"/>
+            <property name="limit" value="0"/>
+            <property name="maximumMessage" value="Switch statement should not have default clause before all case clauses."/>
+        </module>
+
+        <module name="LeftCurly"/>
+        <module name="RightCurly"/>
+
+        <module name="GenericWhitespace"/>
+        <module name="MethodParamPad"/>
+        <module name="NoWhitespaceAfter"/>
+        <module name="NoWhitespaceBefore"/>
+        <module name="OperatorWrap"/>
+        <module name="ParenPad"/>
+        <module name="TypecastParenPad"/>
+        <module name="WhitespaceAfter"/>
+        <module name="WhitespaceAround"/>
+        <module name="SingleSpaceSeparator"/>
+
+        <module name="GenericContainerLiterals"/>
+        <module name="OneStatementPerLine"/>
+
+        <module name="NeedBraces">
+            <property name="tokens" value="LITERAL_DO, LITERAL_ELSE, LITERAL_FOR, LITERAL_IF, LITERAL_WHILE"/>
+        </module>
+
+        <module name="AvoidDoubleBraceInitialization"/>
+        <module name="EmptyStatement"/>
+        <module name="EqualsHashCode"/>
+        <module name="IllegalInstantiation"/>
+        <module name="InnerAssignment"/>
+
+        <module name="MissingNullCheck"/>
+
+        <module name="DeclarationOrder"/>
+        <module name="ExplicitInitialization"/>
+
+        <module name="FinalParameters"/>
+
+        <module name="HiddenField">
+            <property name="ignoreConstructorParameter" value="true"/>
+            <property name="ignoreSetter" value="true"/>
+            <property name="ignoreAbstractMethods" value="true"/>
+        </module>
+
+        <module name="MagicNumber">
+            <property name="ignoreHashCodeMethod" value="true"/>
+            <property name="ignoreAnnotation" value="true"/>
+            <property name="ignoreFieldDeclaration" value="true"/>
+            <property name="ignoreAnnotationElementPairs" value="true"/>
+        </module>
+
+        <module name="MissingSwitchDefault"/>
+
+        <module name="SimplifyBooleanExpression"/>
+        <module name="SimplifyBooleanReturn"/>
+
+        <module name="CatchParameterName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="ClassTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+        </module>
+
+        <module name="RecordTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+        </module>
+
+        <module name="LocalVariableName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="PatternVariableName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <module name="RecordComponentName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="PackageDeclaration"/>
+
+        <module name="ParameterName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="InterfaceTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+        </module>
+
+        <module name="LambdaParameterName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="PropertyName">
+            <property name="format" value="^[a-z]([a-z0-9][a-zA-Z0-9]{0,30})?$"/>
+        </module>
+
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+        </module>
+
+        <module name="VariableDeclarationUsageDistance">
+            <property name="allowedDistance" value="3"/>
+        </module>
+
+        <module name="JavadocMethod">
+            <property name="scope" value="public"/>
+            <property name="allowMissingParamTags" value="true"/>
+            <property name="allowMissingReturnTag" value="true"/>
+            <property name="allowedAnnotations" value="Override, Test"/>
+        </module>
+
+        <module name="JavadocType">
+            <property name="scope" value="public"/>
+            <property name="allowMissingParamTags" value="true"/>
+            <property name="allowUnknownTags" value="false"/>
+        </module>
+
+        <module name="JavadocVariable">
+            <property name="scope" value="public"/>
+            <property name="missingJavadocExcludes">
+                <property name="annotations" value="Override"/>
+            </property>
+        </module>
+
+        <module name="JavadocStyle">
+            <property name="checkFirstSentence" value="false"/>
+        </module>
+
+        <module name="MissingJavadocMethod">
+            <property name="scope" value="public"/>
+            <property name="allowedAnnotations" value="Override, Test"/>
+            <property name="tokens" value="METHOD_DEF"/>
+        </module>
+
+        <module name="SummaryJavadocCheck">
+            <property name="violateExecutionOnNonTightHtml" value="true"/>
+            <property name="forbiddenFragments" value="^$"/>
+        </module>
+
+        <module name="AtclauseOrder">
+            <property name="tagOrder" value="@param, @throws, @return, @see, @since, @version, @deprecated"/>
+            <property name="target" value="CLASS_DEF, INTERFACE_DEF, ENUM_DEF, METHOD_DEF, CTOR_DEF"/>
+        </module>
+
+        <module name="NonEmptyAtclauseDescription"/>
+
+        <module name="InvalidJavadocTagDirection"/>
+
+        <module name="JavadocBlockTagLocation"/>
+
+        <module name="JavadocContentLocation"/>
+
+        <module name="JavadocParagraph"/>
+
+        <module name="MissingJavadocType">
+            <property name="scope" value="public"/>
+            <property name="excludeScope" value="nothing"/>
+            <property name="tokens" value="CLASS_DEF, INTERFACE_DEF, ENUM_DEF, RECORD_DEF, ANNOTATION_DEF"/>
+        </module>
+
+        <module name="ReturnCount">
+            <property name="max" value="5"/>
+        </module>
+
+        <module name="ExecutableStatementCount">
+            <property name="max" value="50"/>
+            <property name="tokens" value="METHOD_DEF"/>
+        </module>
+
+        <module name="BooleanExpressionComplexity">
+            <property name="max" value="6"/>
+        </module>
+
+        <module name="ClassDataAbstractionCoupling">
+            <property name="max" value="10"/>
+            <property name="excludedClasses" value="boolean, byte, char, double, float, int, long, short, void, Boolean, Byte, Character, Double, Float, Integer, Long, Object, Short, String, StringBuffer, StringBuilder, BigDecimal, BigInteger, ArrayList, LinkedList, HashMap, HashSet, List, Map, Set"/>
+        </module>
+
+        <module name="ClassFanOutComplexity">
+            <property name="max" value="20"/>
+            <property name="excludedClasses" value="boolean, byte, char, double, float, int, long, short, void, Boolean, Byte, Character, Double, Float, Integer, Long, Object, Short, String, StringBuffer, StringBuilder, BigDecimal, BigInteger, ArrayList, LinkedList, HashMap, HashSet, List, Map, Set"/>
+        </module>
+
+        <module name="CyclomaticComplexity">
+            <property name="max" value="15"/>
+            <property name="switchBlockAsDecisionPoint" value="true"/>
+        </module>
+
+        <module name="NPathComplexity">
+            <property name="max" value="200"/>
+        </module>
+
+        <module name="JavaNCSSCheck">
+            <property name="methodCount" value="2"/>
+            <property name="classCount" value="2"/>
+            <property name="fileCount" value="2"/>
+        </module>
+
+        <module name="AvoidEscapedUnicodeCharacters">
+            <property name="allowEscapesForControlCharacters" value="true"/>
+            <property name="allowByTailComment" value="true"/>
+            <property name="allowAllProperties2" value="true"/>
+        </module>
+
+        <module name="AvoidInlineConditionals"/>
+        <module name="AvoidNoSuperPackage"/>
+
+        <module name="CommentsIndentation">
+            <property name="tokens" value="SINGLE_LINE_COMMENT, BLOCK_COMMENT_BEGIN"/>
+        </module>
+
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="expected"/>
+            <property name="commentFormat" value=".*"/>
+        </module>
+
+        <module name="EmptyForLoopPad"/>
+
+        <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+            <property name="allowMultipleEmptyLines" value="false"/>
+            <property name="allowMultipleEmptyLinesInsideInnerClasses" value="false"/>
+        </module>
+
+        <module name="FallThrough"/>
+
+        <module name="FinalLocalVariableCheck"/>
+
+        <module name="AvoidNestedBlocks"/>
+
+        <module name="HiddenUtilityClassConstructor"/>
+
+        <module name="IllegalCatch">
+            <property name="illegalClassNames" value="java.lang.Exception, java.lang.RuntimeException, java.lang.NullPointerException, java.lang.IndexOutOfBoundsException, java.lang.Throwable"/>
+        </module>
+
+        <module name="IllegalThrows"/>
+
+        <module name="IllegalToken">
+            <property name="tokens" value="LITERAL_SWITCH, POST_INC, POST_DEC"/>
+        </module>
+
+        <module name="IllegalTokenNames">
+            <property name="tokens" value="l, O, I"/>
+        </module>
+
+        <module name="ImportControl">
+            <property name="file" value="${config_loc}/import-control.xml"/>
+        </module>
+
+        <module name="ImportOrder">
+            <property name="groups" value="java, javax, org, com, net, io, com.fasterxml.jackson, all other imports"/>
+            <property name="ordered" value="true"/>
+            <property name="separated" value="true"/>
+            <property name="option" value="bottom"/>
+        </module>
+
+        <module name="Indentation">
+            <property name="caseIndent" value="4"/>
+        </module>
+
+        <module name="InnerLastChildDepthMax"/>
+
+        <module name="LineLength">
+            <property name="max" value="200"/>
+            <property name="ignorePattern" value="^$"/>
+        </module>
+
+        <module name="MemberName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <module name="MethodCount">
+            <property name="maxPrivate" value="50"/>
+            <property name="maxPackage" value="50"/>
+            <property name="maxProtected" value="50"/>
+            <property name="maxPublic" value="50"/>
+        </module>
+
+        <module name="ModifierOrder"/>
+
+        <module name="MultipleStringLiterals">
+            <property name="allowedDuplicates" value="3"/>
+            <property name="ignoreRegex" value="^&quot;&quot;$"/>
+        </module>
+
+        <module name="MultipleVariableDeclarations"/>
+
+        <module name="MutableException"/>
+
+        <module name="NoClone"/>
+        <module name="NoFinalizer"/>
+
+        <module name="OneTopLevelClass"/>
+
+        <module name="OptimizableTransformer"/>
+
+        <module name="OuterCurlyBrace"/>
+
+        <module name="OverloadMethodsDeclarationOrder"/>
+
+        <module name="PackageBlock"/>
+
+        <module name="PackageAnnotation"/>
+
+        <module name="RedundantImport"/>
+        <module name="RedundantModifier"/>
+        <module name="RequireThis"/>
+
+        <module name="SeparatorWrap">
+            <property name="tokens" value="COMMA"/>
+            <property name="option" value="EOL"/>
+        </module>
+
+        <module name="ShowWeights"/>
+
+        <module name="SimplifiedClassLoader"/>
+
+        <module name="StaticVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <module name="StringLiteralEquality"/>
+
+        <module name="SuperClone"/>
+        <module name="SuperFinalize"/>
+
+        <module name="TodoComment">
+            <property name="format" value="(TODO)|(FIXME)"/>
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="TodoComment">
+            <property name="id" value="TodoComment"/>
+            <property name="format" value="TODO"/>
+            <property name="severity" value="info"/>
+            <property name="message" value="TODO comment found. Expected format is // TODO (user): (description)"/>
+        </module>
+
+        <module name="TrailingComment"/>
+
+        <module name="Translation"/>
+
+        <module name="UncommentedMain">
+            <property name="applicationPackageLegalityAllowed" value="true"/>
+            <property name="classes" value="Main, Application"/>
+        </module>
+
+        <module name="UnnecessaryParentheses"/>
+
+        <module name="UnusedCode"/>
+
+        <module name="UnusedImports"/>
+
+        <module name="UpperEll"/>
+
+        <module name="VisibilityModifier">
+            <property name="packageAllowed" value="true"/>
+            <property name="protectedAllowed" value="true"/>
+        </module>
+
+        <module name="WriteTag"/>
+
+        <module name="ArrayTypeStyle"/>
+
+        <module name="AvoidLoserConversion"/>
+
+        <module name="CommentedOutCode"/>
+
+        <module name="ConfigurableSmartLiterals"/>
+
+        <module name="DefaultComesLast"/>
+
+        <module name="ArrayTrailingComma"/>
+
+        <module name="DestructiveAdd"/>
+
+        <module name="DoNotUseThreads"/>
+
+        <module name="FileLength">
+            <property name="max" value="2000"/>
+        </module>
+
+        <module name="FinalClass"/>
+
+        <module name="HideUtilityClassConstructor"/>
+
+        <module name="IncrementDecrementMustBeLeftCurlyAlone"/>
+
+        <module name="LocalFinalVariableName"/>
+
+        <module name="MethodName">
+            <property name="allowClassLevel" value="false"/>
+        </module>
+
+        <module name="MethodName">
+            <property name="tokens" value="METHOD_DEF"/>
+        </module>
+
+        <module name="NoWhitespaceAfterTypeBinding"/>
+
+        <module name="NullAssignment"/>
+
+        <module name="NumberSeparator"/>
+
+        <module name="OneCharLine">
+
+        </module>
+
+        <module name="OperatorWrap">
+            <property name="option" value="NL"/>
+            <property name="tokens" value="BAND, BOR, BSR, BXOR, DIV, EQUAL, GE, GT, LAND, LE, LITERAL_INSTANCEOF, LOR, LT, MINUS, MOD, NOT_EQUAL, PLUS, QUESTION, SL, SR, STAR"/>
+        </module>
+
+        <module name="PackageName">
+            <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+
+        <module name="RedundantThrows">
+            <property name="allowUnchecked" value="true"/>
+            <property name="ignoreCase" value="true"/>
+        </module>
+
+        <module name="SimplifyClassLoader"/>
+
+        <module name="StringLiteralEquality">
+            <property name="onlyCompareStraightConcatenation" value="false"/>
+        </module>
+
+        <module name="UnnecessaryQualifierForThis"/>
+
+        <module name="UnnamedVariable">
+
+        </module>
+
+        <module name="UnusedLocalVariable"/>
+
+        <module name="VariableNameForSlackTypeDefinition"/>
+
+    </module>
+</module>

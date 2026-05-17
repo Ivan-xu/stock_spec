@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: stock-multi-agent-system
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/stock_db
+    username: stock_user
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 100
+          max-idle: 10
+          min-idle: 5
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: https://api.openai.com
+      chat:
+        options:
+          model: gpt-4
+          temperature: 0.7
+
+stock:
+  infra:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 3000
+      max-active: 100
+      max-idle: 10
+      min-idle: 5
+    database:
+      host: localhost
+      port: 5432
+      database: stock_db
+      username: stock_user
+      password: ${DB_PASSWORD:password}
+      max-pool-size: 20
+      min-idle: 5
+    circuit-breaker:
+      name: default
+      failure-rate-threshold: 50
+      slow-call-rate-threshold: 80
+      slow-call-duration-threshold: 2000
+      permitted-number-of-calls-in-half-open-state: 10
+      sliding-window-size: 100
+      minimum-number-of-calls: 20
+    rate-limiter:
+      name: default
+      limit-for-period: 100
+      limit-refresh-period: 1000
+      timeout-duration: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    root: INFO
+    com.stock: DEBUG
+    org.springframework.ai: DEBUG
+    io.github.resilience4j: DEBUG

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<import-control xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:noNamespaceSchemaLocation="https://checkstyle.org/dtds/import_control_1_4.dtd">
+    <allow class="java.lang"/>
+    <allow class="java.util"/>
+    <allow class="java.io"/>
+    <allow class="java.nio"/>
+    <allow class="java.math"/>
+    <allow class="java.time"/>
+    <allow class="java.net"/>
+    <allow class="java.text"/>
+</import-control>

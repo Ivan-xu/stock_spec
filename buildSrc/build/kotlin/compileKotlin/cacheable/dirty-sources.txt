@@ -1,0 +1,1 @@
+/Users/simon/trae_solo/stock_spec/buildSrc/src/main/kotlin/CommonConventionPlugin.kt
